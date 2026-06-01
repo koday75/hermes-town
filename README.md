@@ -1,6 +1,6 @@
 # 🏙️ Agent Town + 🤖 Hermes AI Bridge
 
-> **Agent Town** — Simulación pixel-art de una oficina con agentes de IA trabajando, potenciada por **Hermes Agent**.
+> **Agent Town** — A pixel-art office simulation where AI agents work together, powered by **Hermes Agent**.
 
 ![Agent Town Screenshot](public/screenshots/agent-town-hermes.png)
 
@@ -9,34 +9,36 @@
 ![Node](https://img.shields.io/badge/Node-v22.22-green)
 ![pnpm](https://img.shields.io/badge/pnpm-11.5-blue)
 
+> 🇪🇸 **[Leer en español](README.es.md)**
+
 ---
 
-## ✨ Características
+## ✨ Features
 
-- **🎮 Oficina pixel-art** — Visualiza tus agentes trabajando en una oficina retro interactiva
-- **🤖 Puente Hermes** — Conecta cualquier modelo de IA (DeepSeek, Claude, GPT, etc.) via Hermes Agent
-- **👥 Múltiples agentes** — Cada asiento puede vincularse a un perfil de Hermes diferente
-- **💬 Chat en tiempo real** — Habla con cualquier agente desde la interfaz del juego
-- **📊 Dashboard en vivo** — Estado de conexión, uso de contexto, ocupación de asientos
-- **🎵 Ambiente** — Música y efectos pixel-art incluidos
+- **🎮 Pixel-art office** — Visualize your AI agents working in a retro interactive office
+- **🤖 Hermes Bridge** — Connect any AI model (DeepSeek, Claude, GPT, etc.) via Hermes Agent
+- **👥 Multiple agents** — Each seat can link to a different Hermes profile
+- **💬 Real-time chat** — Talk to any agent directly from the game interface
+- **📊 Live dashboard** — Connection status, context usage, seat occupancy
+- **🎵 Atmosphere** — Built-in pixel-art music and effects
 
-## 🖼️ Capturas
+## 📸 Screenshots
 
-| Agent Town corriendo | Hermes Gateway Dashboard |
+| Agent Town Running | Hermes Gateway Dashboard |
 |:---:|:---:|
 | ![Agent Town](public/screenshots/agent-town-hermes.png) | ![Hermes Dashboard](public/screenshots/hermes-gateway-dashboard.png) |
 
-## 🚀 Requisitos
+## 🚀 Requirements
 
-| Herramienta | Versión | Instalación |
-|-------------|---------|-------------|
-| **Node.js** | v22.x | [NodeSource](https://github.com/nodesource/distributions) o `nvm` |
+| Tool | Version | Installation |
+|------|---------|-------------|
+| **Node.js** | v22.x | [NodeSource](https://github.com/nodesource/distributions) or `nvm` |
 | **pnpm** | 11.x | `npm install -g pnpm` |
-| **Hermes Agent** | última | [Guía oficial](https://hermes-agent.nousresearch.com/docs) |
+| **Hermes Agent** | latest | [Official guide](https://hermes-agent.nousresearch.com/docs) |
 
-## 📦 Instalación Rápida
+## 📦 Quick Start
 
-### 1. Clonar e instalar dependencias
+### 1. Clone and install dependencies
 
 ```bash
 git clone https://github.com/koday75/hermes-town.git
@@ -44,71 +46,69 @@ cd hermes-town
 pnpm install
 ```
 
-### 2. Configurar el puente Hermes
-
-Copia y edita el archivo de configuración:
+### 2. Configure the Hermes Bridge
 
 ```bash
 cp .env.template .env
 ```
 
-**Variables de entorno:**
+**Environment variables:**
 
-| Variable | Valor por defecto | Descripción |
-|----------|-------------------|-------------|
-| `AGENT_PROVIDER` | `hermes` | Provider (no cambiar) |
-| `HERMES_HOME` | `$HOME/.hermes` | Ruta a la configuración de Hermes |
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `AGENT_PROVIDER` | `hermes` | Provider (do not change) |
+| `HERMES_HOME` | `$HOME/.hermes` | Path to Hermes Agent config |
 
-### 3. Asegurar que Hermes Gateway esté corriendo
+### 3. Make sure Hermes Gateway is running
 
 ```bash
-# Verificar
+# Check status
 systemctl --user status hermes-gateway.service
 
-# Si no está activo, iniciarlo
+# Start if not running
 systemctl --user start hermes-gateway.service
 ```
 
-### 4. Iniciar Agent Town
+### 4. Start Agent Town
 
 ```bash
 AGENT_PROVIDER=hermes HERMES_HOME=$HOME/.hermes pnpm dev
 ```
 
-¡Abre **http://localhost:3000** en tu navegador! 🎉
+Open **http://localhost:3000** in your browser! 🎉
 
-## ⚙️ Instalación como Servicio Permanente
+## ⚙️ Install as a Permanent Service
 
-Para que Agent Town arranque automáticamente y se reinicie si falla:
+To make Agent Town start automatically on boot and restart on failure:
 
 ```bash
-# Copiar el archivo de servicio
-sudo cp agent-town.service /etc/systemd/system/agent-town.service
-
-# Alternativa para usuario sin sudo:
+# Copy the service file
 mkdir -p ~/.config/systemd/user/
 cp agent-town.service ~/.config/systemd/user/agent-town.service
 
-# Habilitar e iniciar
+# Or for system-wide installation (requires sudo):
+# sudo cp agent-town.service /etc/systemd/system/agent-town.service
+
+# Enable and start
 systemctl --user daemon-reload
 systemctl --user enable agent-town.service
 systemctl --user start agent-town.service
 
-# Verificar
+# Verify
 systemctl --user status agent-town.service
 journalctl --user -u agent-town.service -f
 ```
 
-## 🧠 ¿Cómo funciona el puente Hermes?
+## 🧠 How the Hermes Bridge Works
 
-Agent Town originalmente usa el protocolo **OpenClaw** para comunicarse con agentes. Este fork añade un **puente Hermes** (`lib/hermes-bridge.ts`) que:
+Agent Town originally uses the **OpenClaw** protocol to communicate with agents. This fork adds a **Hermes Bridge** (`lib/hermes-bridge.ts`) that:
 
-1. **Emula** el protocolo OpenClaw (handshake, RPCs, eventos)
-2. **Ejecuta** `hermes chat -q "..."` en segundo plano para cada petición
-3. **Limpia** la respuesta (sin banners ni metadatos)
-4. **Soporta perfiles** — cada asiento puede usar un perfil de Hermes diferente (ej: `-p guionista`, `-p seo`)
+1. **Emulates** the OpenClaw protocol (handshake, RPCs, events)
+2. **Runs** `hermes chat -q "..."` in background for each request
+3. **Cleans** responses (removes banners and metadata)
+4. **Supports profiles** — each seat can use a different Hermes profile (e.g., `-p writer`, `-p researcher`)
 
-### 📡 Diagrama de Arquitectura
+### 📡 Architecture Diagram
 
 ```
 ┌─────────────┐     WebSocket      ┌──────────────┐      CLI       ┌──────────┐
@@ -124,46 +124,61 @@ Agent Town originalmente usa el protocolo **OpenClaw** para comunicarse con agen
                                                                   └─────────┘
 ```
 
-## 🔧 Configuración Avanzada
+## 🔧 Advanced Configuration
 
-### Vincular asientos a perfiles específicos
+### Link seats to specific profiles
 
-Edita `lib/hermes-bridge.ts` para asignar perfiles a cada worker:
+Edit `lib/hermes-bridge.ts` to assign profiles to each worker:
 
 ```typescript
 const workerProfiles: Record<string, string> = {
-  "worker_1": "guionista",  // Bob - escritor de guiones
-  "worker_2": "seo",        // Alice - analista SEO
-  "worker_3": "dev",        // Carol - programadora
-  "worker_4": "research",   // Dave - investigador
+  "worker_1": "writer",      // Bob - script writer
+  "worker_2": "seo",         // Alice - SEO analyst
+  "worker_3": "dev",         // Carol - developer
+  "worker_4": "researcher",  // Dave - researcher
 };
 ```
 
-### Cambiar el puerto
+### Change the port
 
 ```bash
 PORT=4000 AGENT_PROVIDER=hermes pnpm dev
 ```
 
+### Keep the token available for automated backups
+
+The backup repo stores the GitHub token in its git remote URL. To push to your own fork:
+
+```bash
+# Clone your fork
+git clone https://github.com/YOUR_USERNAME/hermes-town.git
+cd hermes-town
+git remote add upstream https://github.com/koday75/hermes-town.git
+
+# Stay up to date
+git fetch upstream
+git rebase upstream/main
+```
+
 ## 🗺️ Roadmap
 
-- [x] Puente Hermes funcional
-- [x] Soporte para perfiles de agente
-- [x] Servicio systemd
-- [ ] Selector de asientos en UI
-- [ ] Historial de conversaciones persistente
-- [ ] Temas visuales adicionales
-- [ ] Soporte para múltiples gateways
+- [x] Functional Hermes Bridge
+- [x] Agent profile support
+- [x] Systemd service
+- [ ] Seat selector in UI
+- [ ] Persistent chat history
+- [ ] Additional visual themes
+- [ ] Multi-gateway support
 
-## 📄 Licencia
+## 📄 License
 
-MIT License — basado en [Agent Town](https://github.com/matthewhand/agent-town) por Matthew Hand.
+MIT License — based on [Agent Town](https://github.com/matthewhand/agent-town) by Matthew Hand.
 
-## 🙏 Agradecimientos
+## 🙏 Credits
 
-- [Matthew Hand](https://github.com/matthewhand) — Creador de Agent Town
+- [Matthew Hand](https://github.com/matthewhand) — Creator of Agent Town
 - [Nous Research](https://nousresearch.com) — Hermes Agent
 
 ---
 
-*¿Te gusta este proyecto? ¡Dale una ⭐ en [GitHub](https://github.com/koday75/hermes-town)!*
+*⭐ If you like this project, give it a star on [GitHub](https://github.com/koday75/hermes-town)!*
