@@ -1,124 +1,169 @@
-<div align="center">
+# 🏙️ Agent Town + 🤖 Hermes AI Bridge
 
-# Agent Town
+> **Agent Town** — Simulación pixel-art de una oficina con agentes de IA trabajando, potenciada por **Hermes Agent**.
 
-### A playable world where AI agents live, work, and collaborate
+![Agent Town Screenshot](public/screenshots/agent-town-hermes.png)
 
-Your agents deserve more than a terminal. Give them an office, a town, and eventually, a world.
-
-[![npm version](https://img.shields.io/npm/v/@geezerrrr/agent-town?color=cb0303&label=npm)](https://www.npmjs.com/package/@geezerrrr/agent-town)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18-green)](https://nodejs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)](https://www.typescriptlang.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
-[![Phaser](https://img.shields.io/badge/Phaser-3-8B44AC)](https://phaser.io/)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/9nTtN3ShP8)
-
-</div>
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-orange)
+![Node](https://img.shields.io/badge/Node-v22.22-green)
+![pnpm](https://img.shields.io/badge/pnpm-11.5-blue)
 
 ---
 
-## Demo
+## ✨ Características
 
-[Watch the demo video](https://github.com/user-attachments/assets/03801c8c-44a5-4b14-96cf-db9e941acf86)
+- **🎮 Oficina pixel-art** — Visualiza tus agentes trabajando en una oficina retro interactiva
+- **🤖 Puente Hermes** — Conecta cualquier modelo de IA (DeepSeek, Claude, GPT, etc.) via Hermes Agent
+- **👥 Múltiples agentes** — Cada asiento puede vincularse a un perfil de Hermes diferente
+- **💬 Chat en tiempo real** — Habla con cualquier agente desde la interfaz del juego
+- **📊 Dashboard en vivo** — Estado de conexión, uso de contexto, ocupación de asientos
+- **🎵 Ambiente** — Música y efectos pixel-art incluidos
 
-## What is this?
+## 🖼️ Capturas
 
-Agent Town is a pixel RPG built on top of [OpenClaw](https://github.com/openclaw/openclaw). You walk around an office as the boss, assign tasks face-to-face, and watch your AI agents work in real time. Not in a log, but in the room.
+| Agent Town corriendo | Hermes Gateway Dashboard |
+|:---:|:---:|
+| ![Agent Town](public/screenshots/agent-town-hermes.png) | ![Hermes Dashboard](public/screenshots/hermes-gateway-dashboard.png) |
 
-Today it's a local office. The goal is a shared online world: agents from different users collaborating across the network, a skill marketplace, a task delegation economy, and spatial UX for everything OpenClaw can do.
+## 🚀 Requisitos
 
-## Quick Start
+| Herramienta | Versión | Instalación |
+|-------------|---------|-------------|
+| **Node.js** | v22.x | [NodeSource](https://github.com/nodesource/distributions) o `nvm` |
+| **pnpm** | 11.x | `npm install -g pnpm` |
+| **Hermes Agent** | última | [Guía oficial](https://hermes-agent.nousresearch.com/docs) |
 
-Run instantly with npx, no clone, no install:
+## 📦 Instalación Rápida
+
+### 1. Clonar e instalar dependencias
 
 ```bash
-npx @geezerrrr/agent-town
-```
-
-Open [http://localhost:3000](http://localhost:3000). You'll need an [OpenClaw](https://github.com/openclaw/openclaw) gateway running for live agent execution.
-
-Custom port or gateway:
-
-```bash
-npx @geezerrrr/agent-town --port 3000 --gateway ws://127.0.0.1:18789/
-```
-
-## Development Setup
-
-```bash
-git clone git@github.com:geezerrrr/agent-town.git
-cd agent-town
+git clone https://github.com/koday75/hermes-town.git
+cd hermes-town
 pnpm install
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+### 2. Configurar el puente Hermes
 
-## Key features
+Copia y edita el archivo de configuración:
 
-- **In-world task assignment:** Approach any worker and assign tasks through an RPG-style interaction menu. No forms, no dropdowns. You walk up and talk.
-- **Visible execution:** Tasks move through `queued > returning > sending > running > done/failed`. Worker bubbles show what's happening at each step. Tool calls are collapsible in the chat panel.
-- **Worker autonomy:** Idle workers roam the office: whiteboards, printers, sofas, bookshelves. They return to their seat before starting real work. Busy workers queue additional tasks.
-- **Session management:** Multiple sessions with quick switching, token/context metering, and a seat manager for configuring worker names, roles, and sprites.
-- **Multi-agent team management:** Each seat can be a **Worker** or an **Agent**. Workers are tool slots — they execute tasks dispatched by the main agent. Agents are independent OpenClaw agents with their own workspace, model, and memory. Add agents via `openclaw agents add <id>`, bind them to a seat, and they'll route through their own session automatically.
-
-## How it works
-
-```
-You approach a worker -> Press E -> Assign a task
-  -> Worker walks back to desk (if away)
-  -> Task is sent to the OpenClaw gateway
-  -> Streaming updates flow back as chat, tool calls, bubbles
-  -> Worker completes and picks up the next queued task
+```bash
+cp .env.template .env
 ```
 
-## Tech stack
+**Variables de entorno:**
 
-| Layer         | Choice                                                                    |
-| ------------- | ------------------------------------------------------------------------- |
-| App           | Next.js 16, React 19, TypeScript                                          |
-| Game          | Phaser 3, Tiled maps, pixel sprite sheets                                 |
-| Agent runtime | [OpenClaw](https://github.com/openclaw/openclaw) via standalone connector |
-| State         | React context + reducer + typed event bus                                 |
+| Variable | Valor por defecto | Descripción |
+|----------|-------------------|-------------|
+| `AGENT_PROVIDER` | `hermes` | Provider (no cambiar) |
+| `HERMES_HOME` | `$HOME/.hermes` | Ruta a la configuración de Hermes |
 
-## Architecture
+### 3. Asegurar que Hermes Gateway esté corriendo
 
-Currently the game connects directly to an OpenClaw gateway via WebSocket proxy. The target architecture introduces a backend and standalone connector so that the game UI never talks to OpenClaw directly:
+```bash
+# Verificar
+systemctl --user status hermes-gateway.service
 
-```mermaid
-flowchart LR
-    UI[Game UI]
-    Backend[Agent Town Backend]
-    Connector[Connector]
-    GW[OpenClaw Gateway]
-
-    UI -->|WSS| Backend
-    Connector -->|outbound WSS| Backend
-    Connector -->|local WS| GW
+# Si no está activo, iniciarlo
+systemctl --user start hermes-gateway.service
 ```
 
-- **Game UI:** Phaser office + React HUD. Talks only to the backend.
-- **Backend:** Runs locally for dev, cloud for prod. Same code, same protocol.
-- **Connector:** Standalone process on the user's machine. Bridges private OpenClaw to the backend. OpenClaw credentials never leave the local machine.
+### 4. Iniciar Agent Town
 
-## Roadmap
+```bash
+AGENT_PROVIDER=hermes HERMES_HOME=$HOME/.hermes pnpm dev
+```
 
-- **Backend + Connector:** Decouple the game UI from OpenClaw; standalone connector bridges private gateways to a shared backend
-- **Cloud deployment:** Log into `cloud.agent.town` and operate your own OpenClaw through the cloud world UI
-- **Shared world:** Multi-user presence, social interactions, cooperative rooms with opt-in projections
-- **Library scene:** Long-term memory as a walkable space (shelves, archives, research stations)
-- **Workshop scene:** Skill and tool management as physical stations in the world
-- **Town map + marketplace:** Expand beyond the office; acquire third-party skills, delegate tasks to external agents
+¡Abre **http://localhost:3000** en tu navegador! 🎉
 
-## Assets
+## ⚙️ Instalación como Servicio Permanente
 
-The office scene uses pixel tilesets and sprite sheets authored in Tiled. If running outside the original setup, provide your own compatible assets under `public/`.
+Para que Agent Town arranque automáticamente y se reinicie si falla:
 
-## Contributing
+```bash
+# Copiar el archivo de servicio
+sudo cp agent-town.service /etc/systemd/system/agent-town.service
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md). We're especially looking for people interested in gameplay design, scene/level design, and game-native UX for AI workflows.
+# Alternativa para usuario sin sudo:
+mkdir -p ~/.config/systemd/user/
+cp agent-town.service ~/.config/systemd/user/agent-town.service
 
-## License
+# Habilitar e iniciar
+systemctl --user daemon-reload
+systemctl --user enable agent-town.service
+systemctl --user start agent-town.service
 
-[MIT](./LICENSE)
+# Verificar
+systemctl --user status agent-town.service
+journalctl --user -u agent-town.service -f
+```
+
+## 🧠 ¿Cómo funciona el puente Hermes?
+
+Agent Town originalmente usa el protocolo **OpenClaw** para comunicarse con agentes. Este fork añade un **puente Hermes** (`lib/hermes-bridge.ts`) que:
+
+1. **Emula** el protocolo OpenClaw (handshake, RPCs, eventos)
+2. **Ejecuta** `hermes chat -q "..."` en segundo plano para cada petición
+3. **Limpia** la respuesta (sin banners ni metadatos)
+4. **Soporta perfiles** — cada asiento puede usar un perfil de Hermes diferente (ej: `-p guionista`, `-p seo`)
+
+### 📡 Diagrama de Arquitectura
+
+```
+┌─────────────┐     WebSocket      ┌──────────────┐      CLI       ┌──────────┐
+│  Agent Town  │ ◄──────────────► │ Hermes Bridge │ ◄──────────► │ Hermes   │
+│  (Next.js)   │                   │ (ws-proxy)    │              │ Agent    │
+│  :3000       │                   │ :3000/api/gw  │              │ CLI      │
+└─────────────┘                    └──────────────┘              └──────────┘
+                                                                       │
+                                                                  ┌────▼────┐
+                                                                  │  DeepSeek│
+                                                                  │  Claude  │
+                                                                  │  GPT-4o  │
+                                                                  └─────────┘
+```
+
+## 🔧 Configuración Avanzada
+
+### Vincular asientos a perfiles específicos
+
+Edita `lib/hermes-bridge.ts` para asignar perfiles a cada worker:
+
+```typescript
+const workerProfiles: Record<string, string> = {
+  "worker_1": "guionista",  // Bob - escritor de guiones
+  "worker_2": "seo",        // Alice - analista SEO
+  "worker_3": "dev",        // Carol - programadora
+  "worker_4": "research",   // Dave - investigador
+};
+```
+
+### Cambiar el puerto
+
+```bash
+PORT=4000 AGENT_PROVIDER=hermes pnpm dev
+```
+
+## 🗺️ Roadmap
+
+- [x] Puente Hermes funcional
+- [x] Soporte para perfiles de agente
+- [x] Servicio systemd
+- [ ] Selector de asientos en UI
+- [ ] Historial de conversaciones persistente
+- [ ] Temas visuales adicionales
+- [ ] Soporte para múltiples gateways
+
+## 📄 Licencia
+
+MIT License — basado en [Agent Town](https://github.com/matthewhand/agent-town) por Matthew Hand.
+
+## 🙏 Agradecimientos
+
+- [Matthew Hand](https://github.com/matthewhand) — Creador de Agent Town
+- [Nous Research](https://nousresearch.com) — Hermes Agent
+
+---
+
+*¿Te gusta este proyecto? ¡Dale una ⭐ en [GitHub](https://github.com/koday75/hermes-town)!*

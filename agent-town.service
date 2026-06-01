@@ -1,0 +1,18 @@
+[Unit]
+Description=Agent Town - Pixel AI Agent Town with Hermes Bridge
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env bash -c 'cd /opt/hermes-town && npx tsx server.ts'
+WorkingDirectory=/opt/hermes-town
+Environment=NODE_ENV=development
+Environment=AGENT_PROVIDER=hermes
+Environment=HERMES_HOME=%h/.hermes
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
